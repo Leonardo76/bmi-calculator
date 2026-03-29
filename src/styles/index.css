@@ -1,0 +1,315 @@
+@import "tailwindcss";
+
+/* ========================================
+   FONTS
+   ======================================== */
+/* inter-regular - latin */
+@font-face {
+    font-display: swap;
+    font-family: 'Inter';
+    font-style: normal;
+    font-weight: 400;
+    src: url('../assets/fonts/inter-v20-latin-regular.woff2') format('woff2');
+}
+/* inter-600 - latin */
+@font-face {
+    font-display: swap;
+    font-family: 'Inter';
+    font-style: normal;
+    font-weight: 600;
+    src: url('../assets/fonts/inter-v20-latin-600.woff2') format('woff2');
+}
+/* inter-700 - latin */
+@font-face {
+    font-display: swap;
+    font-family: 'Inter';
+    font-style: normal;
+    font-weight: 700;
+    src: url('../assets/fonts/inter-v20-latin-700.woff2') format('woff2');
+}
+
+/* ========================================
+   COLOR PALETTE - Design Tokens
+   ======================================== */
+:root {
+    /* White */
+    --c-white: #ffffff;
+
+    /* Blue shades */
+    --c-blue-100: #e1e7fe;
+    --c-blue-300: #b3d3f1;
+    --c-blue-500: #345ff6;
+    --c-blue-900: #253347;
+
+    /* Grey shades */
+    --c-grey-300: #acc1de;
+    --c-grey-500: #5e6b85;
+
+    /* Gradient */
+    --c-gradient: linear-gradient(290deg, #d6e6fe 0%, #d6fcfe 100%);
+
+    /* Font weights */
+    --font-normal: 400;
+    --font-semibold: 600;
+    --font-bold: 700;
+}
+
+/* ========================================
+   THEME - Semantic Color Mappings
+   ======================================== */
+@theme {
+    --font-inter: 'Inter', sans-serif;
+
+    /* Background colors */
+    --color-bg-page: var(--c-white);                    /* Main white background for the page */
+    --color-bg-card: var(--c-white);                    /* White background for cards (form) */
+    --color-bg-result: var(--c-blue-500);               /* Blue background for the BMI result zone */
+    --color-bg-input: var(--c-white);                   /* White background for input fields */
+    --color-bg-image: var(--c-blue-100);                /* Light blue background for YourResults section and image container */
+
+    /* Border colors */
+    --color-border-input: var(--c-grey-300);            /* Grey border for input fields */
+    --color-border-input-focus: var(--c-blue-500);      /* Blue border for focused input fields */
+
+    /* Text colors */
+    --color-text-title: var(--c-blue-900);              /* Dark blue for titles */
+    --color-text-body: var(--c-grey-500);               /* Grey for paragraphs and descriptions */
+    --color-text-label: var(--c-grey-500);              /* Grey for input labels */
+    --color-text-input: var(--c-blue-900);              /* Dark blue for input values */
+    --color-text-unit: var(--c-blue-500);               /* Blue for unit labels (cm, kg, etc.) */
+    --color-text-result: var(--c-white);                /* White for text in the BMI result zone */
+    --color-text-bold: var(--c-blue-900);               /* Dark blue for bold body text */
+
+    /* Interactive colors */
+    --color-accent: var(--c-blue-500);                  /* Main blue for radio buttons and accents */
+}
+
+/* ========================================
+   TYPOGRAPHY UTILITIES
+   ======================================== */
+@layer utilities {
+
+    /*
+     * Page title - "Body Mass Index Calculator"
+     * Figma: titlu mare bold stânga-sus pe desktop, centrat pe tabletă/mobil
+     * Responsive: 48px pe tabletă/mobil → 64px pe desktop (1440px+)
+     */
+    .text-page-title {
+        font-size: 48px;
+        font-weight: var(--font-bold);
+        line-height: 110%;
+        letter-spacing: -2.4px;
+        color: var(--color-text-title);
+
+        @media (min-width: 1440px) {
+            font-size: 64px;
+            letter-spacing: -3.2px;
+        }
+    }
+
+    /*
+     * Section title - "What your BMI result means"
+     * Figma: titlu bold sub secțiunea cu imaginea omului care mănâncă
+     */
+    .text-section-title {
+        font-size: 24px;
+        font-weight: var(--font-bold);
+        line-height: 110%;
+        letter-spacing: -1.2px;
+        color: var(--color-text-title);
+    }
+
+    /*
+     * Card title - "Enter your details below"
+     * Figma: titlu bold în partea de sus a cardului alb cu formular
+     */
+    .text-card-title {
+        font-size: 20px;
+        font-weight: var(--font-bold);
+        line-height: 110%;
+        letter-spacing: -1px;
+        color: var(--color-text-title);
+    }
+
+    /*
+     * Body - descriptive paragraph below the page title
+     * Figma: paragraf gri mic sub titlul paginii — "Better understand your weight in relation to your height..."
+     */
+    .text-body {
+        font-size: 16px;
+        font-weight: var(--font-normal);
+        line-height: 150%;
+        color: var(--color-text-body);
+    }
+
+    /*
+     * Body Bold - "Metric" / "Imperial" toggle labels next to radio buttons
+     * Figma: etichete bold lângă fiecare radio button din cardul formularului ("Metric" / "Imperial")
+     */
+    .text-body-bold {
+        font-size: 16px;
+        font-weight: var(--font-semibold);
+        line-height: 150%;
+        color: var(--color-text-bold);
+    }
+
+    /*
+     * Input label - "Height" / "Weight" labels above input fields
+     * Figma: text gri mic direct deasupra fiecărui câmp input ("Height" / "Weight")
+     */
+    .text-input-label {
+        font-size: 14px;
+        font-weight: var(--font-normal);
+        line-height: 150%;
+        color: var(--color-text-label);
+    }
+
+    /*
+     * BMI value - "23.4" large number in the blue result zone
+     * Figma: număr mare alb bold în stânga cardului albastru (ex: "23.4")
+     */
+    .text-bmi-value {
+        font-size: 64px;
+        font-weight: var(--font-bold);
+        line-height: 110%;
+        letter-spacing: -3.2px;
+        color: var(--color-text-result);
+    }
+
+    /*
+     * BMI caption - "Your BMI is..." small label above the BMI number
+     * Figma: text alb semibold mic chiar deasupra numărului "23.4" în zona albastră de rezultat
+     */
+    .text-bmi-caption {
+        font-size: 16px;
+        font-weight: var(--font-semibold);
+        line-height: 150%;
+        color: var(--color-text-result);
+    }
+
+    /*
+     * BMI desc - "Your BMI suggests you're a healthy weight. Your ideal weight is between..."
+     * Figma: text alb regular mic în dreapta zonei albastre de rezultat — "Your BMI suggests you're a healthy weight..."
+     */
+    .text-bmi-desc {
+        font-size: 14px;
+        font-weight: var(--font-normal);
+        line-height: 150%;
+        color: var(--color-text-result);
+    }
+
+    /*
+     * Input value - "185" / "80" — the number typed into each input field
+     * Figma: număr mare semibold închis la culoare în stânga fiecărui câmp input (ex: "185", "80")
+     */
+    .text-input-value {
+        font-size: 24px;
+        font-weight: var(--font-semibold);
+        line-height: 110%;
+        letter-spacing: -1.2px;
+        color: var(--color-text-input);
+    }
+
+    /*
+     * Input unit - "cm" / "kg" / "ft" / "in" / "st" / "lbs"
+     * Figma: etichetă albastră semibold în dreapta fiecărui câmp input ("cm" / "kg" / "ft" / "in" / "st" / "lbs")
+     */
+    .text-input-unit {
+        font-size: 24px;
+        font-weight: var(--font-semibold);
+        line-height: 110%;
+        letter-spacing: -1.2px;
+        color: var(--color-text-unit);
+    }
+
+    /*
+     * Tip title - "Healthy eating" / "Regular exercise" / "Adequate sleep"
+     * Figma: Preset 4 — Inter SemiBold 24px 120% line-height
+     */
+    .text-tip-title {
+        font-size: 24px;
+        font-weight: var(--font-semibold);
+        line-height: 120%;
+        letter-spacing: -1.2px;
+        color: var(--color-text-title);
+    }
+
+    /*
+     * Limitations heading - "Limitations of BMI"
+     * Figma: Preset 3 — Inter SemiBold 32px mobile, 48px desktop, 110% line-height
+     */
+    .text-limitations-heading {
+        font-size: 32px;
+        font-weight: var(--font-semibold);
+        line-height: 110%;
+        letter-spacing: -1.6px;
+        color: var(--color-text-title);
+
+        @media (min-width: 1440px) {
+            font-size: 48px;
+            letter-spacing: -2.4px;
+        }
+    }
+
+    /*
+     * Limitation card title - "Gender" / "Age" / "Muscle" / "Pregnancy" / "Race"
+     * Figma: Preset 5 — Inter SemiBold 20px 120% line-height
+     */
+    .text-limitation-title {
+        font-size: 20px;
+        font-weight: var(--font-semibold);
+        line-height: 120%;
+        color: var(--color-text-title);
+    }
+
+    /* Input field wrapper - border, padding and layout for all input fields */
+    .input-field {
+        display: flex;
+        align-items: center;
+        gap: 16px;
+        border: 1px solid var(--color-border-input);
+        border-radius: 12px;
+        padding: 16px;
+    }
+
+    /* Result card - blue zone with BMI result, responsive layout */
+    .result-card {
+        background-color: var(--color-bg-result);
+        border-radius: 16px;
+        padding: 32px;
+
+        @media (min-width: 768px) {
+            border-radius: 16px 999px 999px 16px;
+            display: flex;
+            align-items: center;
+            gap: 24px;
+        }
+    }
+
+    /* Toggle label - wrapper for each Metric/Imperial radio option */
+    .toggle-label {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+        cursor: pointer;
+    }
+}
+
+/* ========================================
+   BASE
+   ======================================== */
+body {
+    font-family: 'Inter', sans-serif;
+    background-color: var(--color-bg-page);
+}
+
+/* Hide number input spinners */
+input[type="number"]::-webkit-outer-spin-button,
+input[type="number"]::-webkit-inner-spin-button {
+    -webkit-appearance: none;
+    margin: 0;
+}
+input[type="number"] {
+    -moz-appearance: textfield;
+}
+
